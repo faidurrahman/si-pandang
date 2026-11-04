@@ -10,13 +10,15 @@ interface FotoData {
   offsetY: number;
 }
 
+export type PhotoLayout = 'portrait' | 'portrait-4' | 'landscape';
+
 export const LpjKegiatan: React.FC = () => {
   const [judul, setJudul] = useState('');
   const [judulDokumentasi, setJudulDokumentasi] = useState('');
   const [tanggal, setTanggal] = useState('');
   const [tahunAnggaran, setTahunAnggaran] = useState(new Date().getFullYear().toString());
   const [photos, setPhotos] = useState<FotoData[]>([]);
-  const [photoLayout, setPhotoLayout] = useState<'portrait' | 'landscape'>('portrait');
+  const [photoLayout, setPhotoLayout] = useState<PhotoLayout>('portrait');
   const [isGenerating, setIsGenerating] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -54,7 +56,7 @@ export const LpjKegiatan: React.FC = () => {
     return chunked;
   };
 
-  const photosPerPage = photoLayout === 'portrait' ? 6 : 3;
+  const photosPerPage = photoLayout === 'portrait' ? 6 : photoLayout === 'portrait-4' ? 4 : 3;
   const photoPages = chunkArray(photos, photosPerPage);
 
   const pagesCount = 1 + photoPages.length;
@@ -204,15 +206,54 @@ export const LpjKegiatan: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-1.5">Orientasi Foto Dokumentasi</label>
-              <div className="flex gap-4">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="photoLayout" value="portrait" checked={photoLayout === 'portrait'} onChange={() => setPhotoLayout('portrait')} className="text-blue-600 focus:ring-blue-500 w-4 h-4" />
-                  <span className="text-sm text-slate-700">Portrait (6 Foto/Halaman)</span>
+              <label className="block text-sm font-semibold text-slate-700 mb-2">Orientasi Foto Dokumentasi</label>
+              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 flex-wrap">
+                <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all ${
+                  photoLayout === 'portrait' 
+                    ? 'border-blue-500 bg-blue-50/60 text-blue-900 font-semibold' 
+                    : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                }`}>
+                  <input 
+                    type="radio" 
+                    name="photoLayout" 
+                    value="portrait" 
+                    checked={photoLayout === 'portrait'} 
+                    onChange={() => setPhotoLayout('portrait')} 
+                    className="text-blue-600 focus:ring-blue-500 w-4 h-4" 
+                  />
+                  <span className="text-xs sm:text-sm">Portrait (6 Foto/Halaman)</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="photoLayout" value="landscape" checked={photoLayout === 'landscape'} onChange={() => setPhotoLayout('landscape')} className="text-blue-600 focus:ring-blue-500 w-4 h-4" />
-                  <span className="text-sm text-slate-700">Landscape (3 Foto/Halaman)</span>
+
+                <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all ${
+                  photoLayout === 'portrait-4' 
+                    ? 'border-blue-500 bg-blue-50/60 text-blue-900 font-semibold' 
+                    : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                }`}>
+                  <input 
+                    type="radio" 
+                    name="photoLayout" 
+                    value="portrait-4" 
+                    checked={photoLayout === 'portrait-4'} 
+                    onChange={() => setPhotoLayout('portrait-4')} 
+                    className="text-blue-600 focus:ring-blue-500 w-4 h-4" 
+                  />
+                  <span className="text-xs sm:text-sm">Portrait (4 Foto/Halaman)</span>
+                </label>
+
+                <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all ${
+                  photoLayout === 'landscape' 
+                    ? 'border-blue-500 bg-blue-50/60 text-blue-900 font-semibold' 
+                    : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                }`}>
+                  <input 
+                    type="radio" 
+                    name="photoLayout" 
+                    value="landscape" 
+                    checked={photoLayout === 'landscape'} 
+                    onChange={() => setPhotoLayout('landscape')} 
+                    className="text-blue-600 focus:ring-blue-500 w-4 h-4" 
+                  />
+                  <span className="text-xs sm:text-sm">Landscape (3 Foto/Halaman)</span>
                 </label>
               </div>
             </div>
@@ -337,13 +378,32 @@ export const LpjKegiatan: React.FC = () => {
             <h2 className="text-xl font-bold text-black uppercase text-center underline whitespace-pre-wrap">
               {pageIndex === 0 ? judulDokumentasi : ''}
             </h2>
-            <div className="flex-1 min-h-0 mt-6 pb-24 w-full">
-              <div className={`grid ${photoLayout === 'portrait' ? 'grid-cols-2 grid-rows-3 gap-x-6 gap-y-0' : 'grid-cols-1 grid-rows-3 gap-y-4'} h-full`}>
+            <div className={`flex-1 min-h-0 w-full ${
+              photoLayout === 'portrait-4' 
+                ? 'mt-3 flex flex-col justify-center items-center' 
+                : 'mt-6 pb-24'
+            }`}>
+              <div className={`grid ${
+                photoLayout === 'portrait' 
+                  ? 'grid-cols-2 grid-rows-3 gap-x-6 gap-y-0 h-full' 
+                  : photoLayout === 'portrait-4'
+                  ? 'grid-cols-2 gap-x-3 gap-y-3 w-full'
+                  : 'grid-cols-1 grid-rows-3 gap-y-4 h-full'
+              }`}>
                 {pagePhotos.map((foto, index) => {
                   const globalIndex = pageIndex * photosPerPage + index;
                   return (
-                  <div key={foto.id} className="w-full h-full flex items-center justify-center">
-                    <div className={`relative ${photoLayout === 'portrait' ? 'w-[90%] h-[95%]' : 'w-full h-full'} overflow-hidden rounded-md shadow-sm border border-slate-200 bg-slate-50`}>
+                  <div key={foto.id} className={`w-full flex items-center justify-center ${photoLayout === 'portrait-4' ? '' : 'h-full'}`}>
+                    <div 
+                      className={`relative ${
+                        photoLayout === 'portrait-4' 
+                          ? 'w-full aspect-[3/4] rounded-lg' 
+                          : photoLayout === 'portrait' 
+                          ? 'w-[90%] h-[95%] rounded-md' 
+                          : 'w-full h-full rounded-md'
+                      } overflow-hidden shadow-sm border border-slate-200 bg-slate-50`}
+                      style={photoLayout === 'portrait-4' ? { aspectRatio: '3/4' } : undefined}
+                    >
                       <DraggableFoto
                         foto={foto}
                         index={globalIndex}
@@ -354,7 +414,7 @@ export const LpjKegiatan: React.FC = () => {
                         onDrop={handleDrop}
                         onDragOver={handleDragOver}
                         className="w-full h-full"
-                        fitMode={photoLayout === 'landscape' ? 'contain' : 'cover'}
+                        fitMode={photoLayout === 'landscape' || photoLayout === 'portrait-4' ? 'contain' : 'cover'}
                       />
                     </div>
                   </div>
