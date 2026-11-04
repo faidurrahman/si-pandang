@@ -384,7 +384,7 @@ export const LpjKegiatan: React.FC = () => {
                   ? 'grid-cols-2 gap-x-3 gap-y-2.5 w-full max-w-[500px]' 
                   : photoLayout === 'portrait-4'
                   ? 'grid-cols-2 gap-x-3 gap-y-3 w-full'
-                  : 'grid-cols-1 gap-y-3 w-full max-w-[440px]'
+                  : 'grid-cols-1 gap-y-2.5 w-full max-w-[525px]'
               }`}>
                 {pagePhotos.map((foto, index) => {
                   const globalIndex = pageIndex * photosPerPage + index;
@@ -394,10 +394,10 @@ export const LpjKegiatan: React.FC = () => {
                       className={`relative w-full ${
                         photoLayout === 'portrait' || photoLayout === 'portrait-4'
                           ? 'aspect-[3/4]' 
-                          : 'aspect-[4/3]'
+                          : 'aspect-[3/2]'
                       } rounded-lg overflow-hidden shadow-sm border border-slate-200 bg-slate-50`}
                       style={{
-                        aspectRatio: photoLayout === 'portrait' || photoLayout === 'portrait-4' ? '3/4' : '4/3'
+                        aspectRatio: photoLayout === 'portrait' || photoLayout === 'portrait-4' ? '3/4' : '3/2'
                       }}
                     >
                       <DraggableFoto
