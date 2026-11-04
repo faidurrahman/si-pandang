@@ -378,31 +378,27 @@ export const LpjKegiatan: React.FC = () => {
             <h2 className="text-xl font-bold text-black uppercase text-center underline whitespace-pre-wrap">
               {pageIndex === 0 ? judulDokumentasi : ''}
             </h2>
-            <div className={`flex-1 min-h-0 w-full ${
-              photoLayout === 'portrait-4' 
-                ? 'mt-3 flex flex-col justify-center items-center' 
-                : 'mt-6 pb-24'
-            }`}>
+            <div className="flex-1 min-h-0 w-full mt-3 flex flex-col justify-center items-center">
               <div className={`grid ${
                 photoLayout === 'portrait' 
-                  ? 'grid-cols-2 grid-rows-3 gap-x-6 gap-y-0 h-full' 
+                  ? 'grid-cols-2 gap-x-3 gap-y-2.5 w-full max-w-[500px]' 
                   : photoLayout === 'portrait-4'
                   ? 'grid-cols-2 gap-x-3 gap-y-3 w-full'
-                  : 'grid-cols-1 grid-rows-3 gap-y-4 h-full'
+                  : 'grid-cols-1 gap-y-3 w-full max-w-[440px]'
               }`}>
                 {pagePhotos.map((foto, index) => {
                   const globalIndex = pageIndex * photosPerPage + index;
                   return (
-                  <div key={foto.id} className={`w-full flex items-center justify-center ${photoLayout === 'portrait-4' ? '' : 'h-full'}`}>
+                  <div key={foto.id} className="w-full flex items-center justify-center">
                     <div 
-                      className={`relative ${
-                        photoLayout === 'portrait-4' 
-                          ? 'w-full aspect-[3/4] rounded-lg' 
-                          : photoLayout === 'portrait' 
-                          ? 'w-[90%] h-[95%] rounded-md' 
-                          : 'w-full h-full rounded-md'
-                      } overflow-hidden shadow-sm border border-slate-200 bg-slate-50`}
-                      style={photoLayout === 'portrait-4' ? { aspectRatio: '3/4' } : undefined}
+                      className={`relative w-full ${
+                        photoLayout === 'portrait' || photoLayout === 'portrait-4'
+                          ? 'aspect-[3/4]' 
+                          : 'aspect-[4/3]'
+                      } rounded-lg overflow-hidden shadow-sm border border-slate-200 bg-slate-50`}
+                      style={{
+                        aspectRatio: photoLayout === 'portrait' || photoLayout === 'portrait-4' ? '3/4' : '4/3'
+                      }}
                     >
                       <DraggableFoto
                         foto={foto}
@@ -414,7 +410,7 @@ export const LpjKegiatan: React.FC = () => {
                         onDrop={handleDrop}
                         onDragOver={handleDragOver}
                         className="w-full h-full"
-                        fitMode={photoLayout === 'landscape' || photoLayout === 'portrait-4' ? 'contain' : 'cover'}
+                        fitMode="contain"
                       />
                     </div>
                   </div>
