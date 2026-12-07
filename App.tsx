@@ -505,33 +505,29 @@ const App: React.FC = () => {
         visitorCount={visitorCount}
       />
 
-      <section className={`relative overflow-hidden bg-slate-900 pt-32 pb-20 md:pt-40 md:pb-28 shadow-2xl z-10 ${activeTab === 'lpj-kegiatan' || activeTab === 'laporan-pjlp' ? 'print:hidden' : ''}`}>
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[20rem] sm:w-[30rem] h-[20rem] sm:h-[30rem] bg-blue-500/10 rounded-full blur-[80px] sm:blur-[120px] pointer-events-none"></div>
+      <section className={`relative overflow-hidden bg-gradient-to-b from-slate-900 via-[#0d192e] to-[#0a1426] pt-24 pb-10 md:pt-28 md:pb-12 shadow-xl z-10 border-b border-white/10 ${activeTab === 'lpj-kegiatan' || activeTab === 'laporan-pjlp' ? 'print:hidden' : ''}`}>
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[18rem] sm:w-[26rem] h-[12rem] sm:h-[16rem] bg-blue-500/10 rounded-full blur-[70px] sm:blur-[100px] pointer-events-none"></div>
         {/* Background Effects */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent opacity-50"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-amber-500/5 via-transparent to-transparent opacity-30"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-amber-500/5 via-transparent to-transparent opacity-30 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent pointer-events-none"></div>
         
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-          {/* Icon - Minimalist */}
-          <div className="inline-flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-white/5 rounded-2xl mb-6 sm:mb-8 border border-white/10 shadow-lg backdrop-blur-sm ring-1 ring-white/5">
-             <svg className="w-6 h-6 md:w-8 md:h-8 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M12 2L2 7l10 5 10-5-10-5z" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M2 17l10 5 10-5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M2 12l10 5 10-5" strokeLinecap="round" strokeLinejoin="round" />
-             </svg>
-          </div>
-
-          {/* Typography - Refined */}
-          <div className="space-y-3 sm:space-y-4 mb-8 sm:mb-10">
-            <h2 className="text-slate-400 text-[10px] md:text-xs font-medium tracking-[0.3em] uppercase">
-              Selamat Datang di
-            </h2>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          {/* Typography - Compact & Elegant */}
+          <div className="space-y-1.5 sm:space-y-2 mb-5 sm:mb-6">
+            <div className="inline-flex items-center justify-center gap-2.5">
+              <span className="w-5 sm:w-7 h-px bg-amber-500/50"></span>
+              <h2 className="text-amber-400/90 text-[9px] sm:text-[10px] font-semibold tracking-[0.35em] uppercase">
+                Selamat Datang di
+              </h2>
+              <span className="w-5 sm:w-7 h-px bg-amber-500/50"></span>
+            </div>
             
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-400 tracking-tight mb-3 sm:mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-300 tracking-tight leading-tight">
               SI-PANDANG
             </h1>
             
-            <p className="text-slate-400 font-medium max-w-2xl mx-auto text-xs sm:text-sm md:text-base px-2">
+            <p className="text-slate-300/80 font-normal max-w-xl mx-auto text-[11px] sm:text-xs md:text-sm leading-relaxed px-2">
               Sistem Informasi Pelayanan Administrasi Kepegawaian<br className="hidden sm:block"/> Kecamatan Ujung Pandang
             </p>
           </div>
@@ -539,17 +535,17 @@ const App: React.FC = () => {
           {/* Button - Sleek */}
           <button 
             onClick={() => { setActiveTab('layanan'); setTimeout(() => document.getElementById('layanan-menu')?.scrollIntoView({ behavior: 'smooth' }), 50); }} 
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold py-3 px-6 sm:px-8 rounded-full shadow-[0_0_20px_rgba(245,158,11,0.2)] hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all duration-300 group text-xs sm:text-sm"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold py-2.5 px-5 sm:px-7 rounded-full ring-1 ring-amber-300/30 shadow-[0_4px_20px_rgba(245,158,11,0.25)] hover:shadow-[0_6px_25px_rgba(245,158,11,0.4)] hover:-translate-y-0.5 transition-all duration-300 group text-[11px] sm:text-xs tracking-wider"
           >
             <span>MULAI LAYANAN</span>
-            <svg className="w-4 h-4 sm:w-5 sm:h-5 ml-1 sm:ml-2 -mr-1 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </button>
         </div>
       </section>
 
-      <main id="layanan-menu" className={`relative z-20 ${['data-pegawai', 'daftar-hadir', 'rekap-bmd', 'daftar-kendaraan'].includes(activeTab) ? 'w-full' : 'max-w-7xl'} mx-auto px-4 md:px-6 py-8 md:py-12 -mt-6 md:-mt-4 w-full flex-grow print:p-0 print:m-0 print:max-w-none`}>
+      <main id="layanan-menu" className={`relative z-20 ${['data-pegawai', 'daftar-hadir', 'rekap-bmd', 'daftar-kendaraan'].includes(activeTab) ? 'w-full' : 'max-w-7xl'} mx-auto px-4 md:px-6 py-7 md:py-10 w-full flex-grow print:p-0 print:m-0 print:max-w-none`}>
         <PageTransition activeTab={activeTab}>
         {activeTab === 'layanan' ? (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -725,71 +721,67 @@ const App: React.FC = () => {
         </PageTransition>
       </main>
 
-      {activeTab === 'layanan' && (
-      <section className="contact-section max-w-4xl mx-auto px-4 md:px-6 mb-20 md:mb-32">
-        <div className="bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 p-6 sm:p-10 w-full max-w-lg mx-auto">
-          <div className="flex flex-col items-center justify-center text-center mb-6 sm:mb-8 space-y-3">
-            <div className="text-blue-500">
-              <svg className="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-            </div>
-            <h2 className="text-xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">Kontak Admin</h2>
-          </div>
-
-          <div className="contact-container space-y-3 sm:space-y-4">
-            <a href={MAPS_LINK} target="_blank" className="flex items-center gap-4 sm:gap-5 p-3 sm:p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-lg hover:-translate-y-1 hover:border-blue-100 transition-all duration-300 group cursor-pointer w-full">
-              <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div className="flex flex-col text-left">
-                <h4 className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest mb-0.5">ALAMAT</h4>
-                <p className="text-xs sm:text-base font-semibold text-slate-700 group-hover:text-blue-700 transition-colors">Jl. Samiun No. 15, Kota Makassar</p>
-              </div>
-            </a>
-
-            <a href={WA_LINK} target="_blank" className="flex items-center gap-4 sm:gap-5 p-3 sm:p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-lg hover:-translate-y-1 hover:border-blue-100 transition-all duration-300 group cursor-pointer w-full">
-              <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.912-.001-3.793-.46-5.467-1.331l-6.53 1.714zm5.868-3.363l.42.249c1.662.984 3.566 1.503 5.507 1.504 5.814 0 10.546-4.731 10.549-10.548 0-2.817-1.097-5.465-3.091-7.458s-4.64-3.091-7.46-3.091c-5.815 0-10.547 4.732-10.55 10.548-.001 1.902.501 3.754 1.455 5.356l.271.456-1.011 3.694 3.8-.996z" />
-                </svg>
-              </div>
-              <div className="flex flex-col text-left">
-                <h4 className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest mb-0.5">WHATSAPP</h4>
-                <p className="text-xs sm:text-base font-semibold text-slate-700 group-hover:text-blue-700 transition-colors">{WA_NUMBER}</p>
-              </div>
-            </a>
-
-            <a href={`mailto:${EMAIL_ADDRESS}`} className="flex items-center gap-4 sm:gap-5 p-3 sm:p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-lg hover:-translate-y-1 hover:border-blue-100 transition-all duration-300 group cursor-pointer w-full">
-              <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-colors">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div className="flex flex-col text-left">
-                <h4 className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest mb-0.5">EMAIL</h4>
-                <p className="text-xs sm:text-base font-semibold text-slate-700 group-hover:text-blue-700 transition-colors break-all line-clamp-2">{EMAIL_ADDRESS}</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-      )}
-
-      <footer className="bg-[#050b18] pt-20 pb-12 px-6 relative overflow-hidden print:hidden">
+      <footer id="kontak-admin" className="bg-[#050b18] pt-16 pb-10 px-4 sm:px-6 mt-8 relative overflow-hidden print:hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent"></div>
-        <div className="max-w-6xl mx-auto flex flex-col items-center relative z-10">
+        <div className="max-w-5xl mx-auto flex flex-col items-center relative z-10">
            <h3 className="text-white font-black text-3xl md:text-4xl tracking-tighter mb-4 uppercase text-center">SI-PANDANG</h3>
            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8">
               <button onClick={() => { setActiveTab('layanan'); window.scrollTo({top: 0, behavior: 'smooth'}); }} className="text-slate-400 hover:text-amber-500 text-[10px] font-black uppercase tracking-widest transition-colors">Beranda</button>
               <button onClick={() => { setActiveTab('layanan'); document.getElementById('layanan-menu')?.scrollIntoView({ behavior: 'smooth' }); }} className="text-slate-400 hover:text-amber-500 text-[10px] font-black uppercase tracking-widest transition-colors">Layanan</button>
-              <a href={WA_LINK} target="_blank" className="text-slate-400 hover:text-amber-500 text-[10px] font-black uppercase tracking-widest transition-colors">Kontak</a>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-amber-500 text-[10px] font-black uppercase tracking-widest transition-colors">Kontak</a>
            </div>
+
+           {/* Kontak Admin inside Footer */}
+           <div className="w-full max-w-4xl mb-10">
+             <div className="flex items-center justify-center gap-2 mb-5">
+               <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+               </svg>
+               <h4 className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-[0.2em]">Kontak Admin</h4>
+             </div>
+
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+               <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.07] hover:border-amber-500/30 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer w-full">
+                 <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-blue-500/15 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                   </svg>
+                 </div>
+                 <div className="flex flex-col text-left min-w-0">
+                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">ALAMAT</span>
+                   <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors leading-snug">Jl. Samiun No. 15, Kota Makassar</p>
+                 </div>
+               </a>
+
+               <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.07] hover:border-emerald-500/30 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer w-full">
+                 <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.912-.001-3.793-.46-5.467-1.331l-6.53 1.714zm5.868-3.363l.42.249c1.662.984 3.566 1.503 5.507 1.504 5.814 0 10.546-4.731 10.549-10.548 0-2.817-1.097-5.465-3.091-7.458s-4.64-3.091-7.46-3.091c-5.815 0-10.547 4.732-10.55 10.548-.001 1.902.501 3.754 1.455 5.356l.271.456-1.011 3.694 3.8-.996z" />
+                   </svg>
+                 </div>
+                 <div className="flex flex-col text-left min-w-0">
+                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">WHATSAPP</span>
+                   <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">{WA_NUMBER}</p>
+                 </div>
+               </a>
+
+               <a href={`mailto:${EMAIL_ADDRESS}`} className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.07] hover:border-rose-500/30 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer w-full">
+                 <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-rose-500/15 text-rose-400 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                   </svg>
+                 </div>
+                 <div className="flex flex-col text-left min-w-0">
+                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">EMAIL</span>
+                   <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white transition-colors break-all">{EMAIL_ADDRESS}</p>
+                 </div>
+               </a>
+             </div>
+           </div>
+
            <div className="w-full max-w-sm h-px bg-gradient-to-r from-transparent via-amber-500/20 to-transparent mb-8"></div>
-           <div className="text-center mb-12">
+           <div className="text-center mb-10">
              <p className="text-amber-500/80 text-[11px] font-black uppercase tracking-[0.4em] mb-2 leading-tight">KECAMATAN UJUNG PANDANG</p>
              <p className="text-slate-500 text-[9px] font-bold uppercase tracking-[0.2em]">KOTA MAKASSAR, SULAWESI SELATAN</p>
            </div>
